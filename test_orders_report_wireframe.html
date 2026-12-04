@@ -1,0 +1,171 @@
+<title>Test Orders Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Wireframe of the Grid-Lab "All Test Orders" report/grid view, matched to a live screenshot
+   (super admin, 2026-12-04). Columns: Order No, Customer, Order Date, Total, Status — all sortable.
+   Hand-approximated layout (report grid has no raw ZCS markup component); colors/tokens reused
+   from the Test Orders form wireframe for consistency. */
+:root {
+  --zcs-page-bg-color: #F6F7F9;
+  --zcs-white-color: #FFFFFF;
+  --zcs-border-color: #E3E5E8;
+  --zcs-color-primary: #1B1F27;
+  --zcs-color-tertiary: #6B7280;
+  --zcs_brand_color: #2A5BD7;
+  --zcs_light_grey_color: #F1F2F5;
+  --zcs_component_hover_color: #EEF2FD;
+  --zcs-row-selected: #EAF0FF;
+  --zcs-draft-color: #B8860B;
+  --app-bar-color: #0B1B4D;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --zcs-page-bg-color: #14161B;
+    --zcs-white-color: #1C1F26;
+    --zcs-border-color: #2C3039;
+    --zcs-color-primary: #EDEFF2;
+    --zcs-color-tertiary: #9AA0AC;
+    --zcs_light_grey_color: #262A33;
+    --zcs_component_hover_color: #20283D;
+    --zcs-row-selected: #1E2A47;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --zcs-page-bg-color: #14161B;
+  --zcs-white-color: #1C1F26;
+  --zcs-border-color: #2C3039;
+  --zcs-color-primary: #EDEFF2;
+  --zcs-color-tertiary: #9AA0AC;
+  --zcs_light_grey_color: #262A33;
+  --zcs_component_hover_color: #20283D;
+  --zcs-row-selected: #1E2A47;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--zcs-page-bg-color);
+  color: var(--zcs-color-primary);
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 14px;
+}
+.draft-strip {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: var(--zcs-draft-color);
+  border-bottom: 1px dashed var(--zcs-draft-color);
+  padding: 6px 16px;
+  background: color-mix(in srgb, var(--zcs-draft-color) 8%, transparent);
+}
+.app-bar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px; background: var(--app-bar-color); color: #fff;
+}
+.app-bar .avatar {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--zcs_brand_color);
+  display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+}
+.app-bar .app-title { font-size: 15px; font-weight: 600; margin-right: 12px; }
+.page-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--zcs_brand_color); color: #fff; border-radius: 6px;
+  padding: 6px 12px; font-size: 13px;
+}
+.app-bar .spacer { margin-left: auto; }
+.app-bar .icon-dot { width: 30px; height: 30px; border-radius: 50%; }
+
+.zcs-page-container { padding: 16px; }
+.zcs-card { background: var(--zcs-white-color); border: 1px solid var(--zcs-border-color); border-radius: 8px; overflow: hidden; }
+
+.report-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px; border-bottom: 1px solid var(--zcs-border-color);
+}
+.report-toolbar h5 { margin: 0; font-size: 16px; font-weight: 500; }
+.toolbar-actions { display: flex; align-items: center; gap: 10px; }
+.icon-btn {
+  width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--zcs-border-color);
+  display: flex; align-items: center; justify-content: center; color: var(--zcs-color-tertiary); font-size: 14px;
+}
+.icon-btn.primary { background: var(--zcs_brand_color); border-color: var(--zcs_brand_color); color: #fff; }
+
+table { width: 100%; border-collapse: collapse; }
+th {
+  text-align: left; font-size: 13px; font-weight: 700; color: var(--zcs-color-primary);
+  padding: 10px 16px; border-bottom: 1px solid var(--zcs-border-color);
+  background: var(--zcs_light_grey_color); white-space: nowrap;
+}
+th .chevron { color: var(--zcs-color-tertiary); font-size: 10px; margin-left: 4px; }
+td {
+  padding: 10px 16px; border-bottom: 1px solid var(--zcs-border-color); color: var(--zcs-color-primary);
+  font-size: 13px; white-space: nowrap;
+}
+td.order-no { color: var(--zcs_brand_color); }
+td.num { text-align: right; }
+tr.selected td { background: var(--zcs-row-selected); }
+.checkbox-col { width: 34px; }
+.eye-col { width: 28px; color: var(--zcs-color-tertiary); }
+
+.report-footer {
+  padding: 10px 20px; font-size: 12px; font-style: italic; color: var(--zcs-color-tertiary);
+  border-top: 1px solid var(--zcs-border-color);
+}
+.report-footer .num { color: var(--zcs_brand_color); font-style: normal; }
+</style>
+
+<div class="draft-strip">
+  <span>WIREFRAME — placeholder data only — Draft v1</span>
+  <span>2026-12-04</span>
+</div>
+
+<div class="app-bar">
+  <span class="avatar">PR</span>
+  <span class="app-title">Grid-Lab</span>
+  <span class="page-pill">Grid Test &#9662;</span>
+  <span class="spacer"></span>
+  <span class="icon-dot"></span>
+  <span class="icon-dot"></span>
+  <span class="icon-dot"></span>
+</div>
+
+<div class="zcs-page-container">
+  <div class="zcs-card">
+    <div class="report-toolbar">
+      <h5>All Test Orders</h5>
+      <div class="toolbar-actions">
+        <span class="icon-btn">&#128269;</span>
+        <span class="icon-btn primary">+</span>
+        <span class="icon-btn">&#8943;</span>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th class="eye-col">&#128065;</th>
+          <th class="checkbox-col"><input type="checkbox"></th>
+          <th>Order No <span class="chevron">&#9662;</span></th>
+          <th>Customer <span class="chevron">&#9662;</span></th>
+          <th>Order Date <span class="chevron">&#9662;</span></th>
+          <th>Total <span class="chevron">&#9662;</span></th>
+          <th>Status <span class="chevron">&#9662;</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td></td><td><input type="checkbox"></td><td class="order-no">SO-10001</td><td>Customer B</td><td>30-Nov-2026</td><td class="num">10,000.00</td><td>Draft</td></tr>
+        <tr><td></td><td><input type="checkbox"></td><td class="order-no">SO-10000</td><td>Customer C</td><td>17-Jul-2026</td><td class="num">18,761.45</td><td>Rejected</td></tr>
+        <tr class="selected"><td>&#8943;</td><td><input type="checkbox" checked></td><td class="order-no">SO-09999</td><td>Customer A</td><td>06-Jun-2026</td><td class="num">2,612.33</td><td>Approved</td></tr>
+        <tr><td></td><td><input type="checkbox"></td><td class="order-no">SO-09998</td><td>Customer C</td><td>18-Dec-2026</td><td class="num">5,383.47</td><td>Draft</td></tr>
+        <tr><td></td><td><input type="checkbox"></td><td class="order-no">SO-09997</td><td>Customer D</td><td>11-Jun-2026</td><td class="num">41,182.24</td><td>Draft</td></tr>
+        <tr><td></td><td><input type="checkbox"></td><td class="order-no">SO-09996</td><td>Customer D</td><td>05-Aug-2026</td><td class="num">125,948.47</td><td>Pending</td></tr>
+        <tr><td></td><td><input type="checkbox"></td><td class="order-no">SO-09995</td><td>Customer E</td><td>18-Feb-2026</td><td class="num">20,921.47</td><td>Pending</td></tr>
+        <tr><td></td><td><input type="checkbox"></td><td class="order-no">SO-09994</td><td>Customer C</td><td>30-Jan-2026</td><td class="num">127,550.32</td><td>Pending</td></tr>
+        <tr><td></td><td><input type="checkbox"></td><td class="order-no">SO-09993</td><td>Customer D</td><td>22-Sep-2026</td><td class="num">145,231.91</td><td>Draft</td></tr>
+        <tr><td></td><td><input type="checkbox"></td><td class="order-no">SO-09992</td><td>Customer A</td><td>04-May-2026</td><td class="num">107,942.92</td><td>Approved</td></tr>
+        <tr><td></td><td><input type="checkbox"></td><td class="order-no">SO-09991</td><td>Customer E</td><td>06-Aug-2026</td><td class="num">134,192.70</td><td>Rejected</td></tr>
+        <tr><td></td><td><input type="checkbox"></td><td class="order-no">SO-09990</td><td>Customer C</td><td>30-Oct-2026</td><td class="num">141,967.84</td><td>Approved</td></tr>
+      </tbody>
+    </table>
+    <div class="report-footer">Showing 1000 of <span class="num">###</span></div>
+  </div>
+</div>

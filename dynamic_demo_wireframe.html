@@ -1,0 +1,236 @@
+<title>Dynamic Wireframe Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Dynamic wireframe demo (Test Orders form) — same ZCS tokens as the static wireframes,
+   but with real click/select/type behavior: Customer and Status dropdowns actually open
+   and select, Total recalculates from Qty x Rate, and Status drives a live colored chip.
+   Purpose: let the client click through a flow, and a one-page test of sharing before
+   sending real wireframes out. No backend — all state is local JS, placeholder data only. */
+:root {
+  --zcs-page-bg-color: #F6F7F9;
+  --zcs-white-color: #FFFFFF;
+  --zcs-border-color: #E3E5E8;
+  --zcs-color-primary: #1B1F27;
+  --zcs-color-tertiary: #6B7280;
+  --zcs-color-danger: #D1453B;
+  --zcs_brand_color: #2A5BD7;
+  --zcs_brand_dark_color: #1E46AB;
+  --zcs_brand_foreground_color: #FFFFFF;
+  --zcs_primary_border_color: #D7DAE0;
+  --zcs_light_grey_color: #F1F2F5;
+  --zcs_component_hover_color: #EEF2FD;
+  --zcs-draft-color: #B8860B;
+  --zcs-approved-color: #1E8E5A;
+  --zcs-pending-color: #B8860B;
+  --zcs-rejected-color: #D1453B;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --zcs-page-bg-color: #14161B;
+    --zcs-white-color: #1C1F26;
+    --zcs-border-color: #2C3039;
+    --zcs-color-primary: #EDEFF2;
+    --zcs-color-tertiary: #9AA0AC;
+    --zcs_light_grey_color: #262A33;
+    --zcs_primary_border_color: #343842;
+    --zcs_component_hover_color: #20283D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --zcs-page-bg-color: #14161B;
+  --zcs-white-color: #1C1F26;
+  --zcs-border-color: #2C3039;
+  --zcs-color-primary: #EDEFF2;
+  --zcs-color-tertiary: #9AA0AC;
+  --zcs_light_grey_color: #262A33;
+  --zcs_primary_border_color: #343842;
+  --zcs_component_hover_color: #20283D;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--zcs-page-bg-color);
+  color: var(--zcs-color-primary);
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 14px;
+}
+.draft-strip {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: var(--zcs-draft-color);
+  border-bottom: 1px dashed var(--zcs-draft-color);
+  padding: 6px 16px;
+  background: color-mix(in srgb, var(--zcs-draft-color) 8%, transparent);
+}
+.zcs-page-container { max-width: 420px; margin: 0 auto; padding: 24px 16px 40px; }
+.zcs-card { background: var(--zcs-white-color); border: 1px solid var(--zcs-border-color); border-radius: 8px; }
+.zcs-card-header { padding: 18px 24px; border-bottom: 1px solid var(--zcs-border-color); }
+.zcs-card-header h5 { margin: 0; font-size: 16px; font-weight: 500; }
+.zcs-page-content { padding: 24px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; position: relative; }
+.field label { font-size: 13px; }
+.field label .req { color: var(--zcs-color-danger); margin-left: 2px; }
+.field input {
+  font: inherit; color: var(--zcs-color-primary); background: var(--zcs-white-color);
+  border: 1px solid var(--zcs_primary_border_color); border-radius: 6px;
+  padding: 9px 12px; min-height: 38px; width: 100%;
+}
+.field input:focus { outline: none; border-color: var(--zcs_brand_color); }
+.field input[readonly] { background: var(--zcs_light_grey_color); color: var(--zcs-color-tertiary); }
+
+.lookup-field {
+  display: flex; align-items: center; justify-content: space-between;
+  border: 1px solid var(--zcs_primary_border_color); border-radius: 6px;
+  padding: 9px 12px; min-height: 38px; cursor: pointer; background: var(--zcs-white-color);
+}
+.lookup-field:hover { border-color: var(--zcs_brand_color); }
+.lookup-field .chevron { color: var(--zcs-color-tertiary); font-size: 11px; }
+.lookup-field .placeholder { color: #B6BAC2; }
+
+.dropdown-list {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 5;
+  background: var(--zcs-white-color); border: 1px solid var(--zcs-border-color); border-radius: 6px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12); display: none; overflow: hidden;
+}
+.dropdown-list.open { display: block; }
+.dropdown-list div { padding: 9px 12px; cursor: pointer; }
+.dropdown-list div:hover { background: var(--zcs_component_hover_color); }
+
+.status-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; }
+.status-Draft .status-dot { background: var(--zcs-draft-color); }
+.status-Pending .status-dot { background: var(--zcs-pending-color); }
+.status-Approved .status-dot { background: var(--zcs-approved-color); }
+.status-Rejected .status-dot { background: var(--zcs-rejected-color); }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.zcs-form-footer { padding: 4px 24px 24px; display: flex; gap: 10px; }
+.zcs-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 5rem; min-height: 36px; padding: 8px 20px;
+  border-radius: 6px; font-size: 14px; border: 1px solid transparent; cursor: pointer;
+}
+.zcs-primary-button { background: var(--zcs_brand_color); color: var(--zcs_brand_foreground_color); }
+.zcs-primary-button:hover { background: var(--zcs_brand_dark_color); }
+.zcs-primary-button:disabled { background: #AEB8CC; cursor: not-allowed; }
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--zcs-color-primary); color: var(--zcs-white-color); padding: 10px 18px;
+  border-radius: 6px; font-size: 13px; opacity: 0; transition: all .25s ease; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+
+<div class="draft-strip">
+  <span>DYNAMIC WIREFRAME — click the fields — placeholder data only</span>
+  <span>2026-12-04</span>
+</div>
+
+<div class="zcs-page-container">
+  <div class="zcs-card">
+    <div class="zcs-card-header"><h5>Test Orders</h5></div>
+    <div class="zcs-page-content">
+
+      <div class="field">
+        <label>Order No<span class="req">*</span></label>
+        <input type="text" value="ORD-00042" readonly>
+      </div>
+
+      <div class="field">
+        <label>Customer<span class="req">*</span></label>
+        <div class="lookup-field" onclick="toggleDrop('customerDrop')">
+          <span id="customerValue" class="placeholder">-Select-</span>
+          <span class="chevron">&#9662;</span>
+        </div>
+        <div class="dropdown-list" id="customerDrop">
+          <div onclick="selectCustomer('Lab Account One')">Lab Account One</div>
+          <div onclick="selectCustomer('Lab Account Two')">Lab Account Two</div>
+          <div onclick="selectCustomer('Lab Account Three')">Lab Account Three</div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Quantity<span class="req">*</span></label>
+          <input type="text" id="qty" value="10" oninput="recalc()">
+        </div>
+        <div class="field">
+          <label>Rate<span class="req">*</span></label>
+          <input type="text" id="rate" value="125.00" oninput="recalc()">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Total</label>
+        <input type="text" id="total" value="1,250.00" readonly>
+      </div>
+
+      <div class="field">
+        <label>Status<span class="req">*</span></label>
+        <div class="lookup-field" onclick="toggleDrop('statusDrop')">
+          <span id="statusValue" class="status-chip status-Draft"><span class="status-dot"></span>Draft</span>
+          <span class="chevron">&#9662;</span>
+        </div>
+        <div class="dropdown-list" id="statusDrop">
+          <div onclick="selectStatus('Draft')">Draft</div>
+          <div onclick="selectStatus('Pending')">Pending</div>
+          <div onclick="selectStatus('Approved')">Approved</div>
+          <div onclick="selectStatus('Rejected')">Rejected</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="zcs-form-footer">
+      <button class="zcs-button zcs-primary-button" id="submitBtn" disabled onclick="submitForm()">Submit</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function toggleDrop(id) {
+  document.querySelectorAll('.dropdown-list').forEach(function(el) {
+    if (el.id !== id) el.classList.remove('open');
+  });
+  document.getElementById(id).classList.toggle('open');
+}
+function selectCustomer(name) {
+  var el = document.getElementById('customerValue');
+  el.textContent = name;
+  el.classList.remove('placeholder');
+  document.getElementById('customerDrop').classList.remove('open');
+  checkReady();
+}
+function selectStatus(name) {
+  var el = document.getElementById('statusValue');
+  el.className = 'status-chip status-' + name;
+  el.innerHTML = '<span class="status-dot"></span>' + name;
+  document.getElementById('statusDrop').classList.remove('open');
+}
+function recalc() {
+  var qty = parseFloat(document.getElementById('qty').value) || 0;
+  var rate = parseFloat(document.getElementById('rate').value) || 0;
+  var total = (qty * rate).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  document.getElementById('total').value = total;
+}
+function checkReady() {
+  var customerSet = !document.getElementById('customerValue').classList.contains('placeholder');
+  document.getElementById('submitBtn').disabled = !customerSet;
+}
+function submitForm() {
+  var toast = document.getElementById('toast');
+  toast.textContent = 'Order submitted (wireframe demo — no real save)';
+  toast.classList.add('show');
+  setTimeout(function() { toast.classList.remove('show'); }, 2200);
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.field')) {
+    document.querySelectorAll('.dropdown-list').forEach(function(el) { el.classList.remove('open'); });
+  }
+});
+</script>

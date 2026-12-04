@@ -1,0 +1,158 @@
+<title>Test Orders Form</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Full-page wireframe matching the live Grid-Lab > Test Orders screen (super admin view),
+   corrected against a screenshot of the real app on 2026-12-04:
+   single-column fields, required asterisks, select2-style Status chip, no Cancel button,
+   plus the Creator app chrome (top utility bar + blue app bar + page selector). */
+:root {
+  --zcs-page-bg-color: #F6F7F9;
+  --zcs-white-color: #FFFFFF;
+  --zcs-border-color: #E3E5E8;
+  --zcs-color-primary: #1B1F27;
+  --zcs-color-tertiary: #6B7280;
+  --zcs-color-danger: #D1453B;
+  --zcs_brand_color: #2A5BD7;
+  --zcs_brand_dark_color: #1E46AB;
+  --zcs_brand_foreground_color: #FFFFFF;
+  --zcs_primary_border_color: #D7DAE0;
+  --zcs_light_grey_color: #F1F2F5;
+  --zcs_primary_text_color: #1B1F27;
+  --zcs_component_hover_color: #EEF2FD;
+  --zcs-draft-color: #B8860B;
+  --app-bar-color: #0B1B4D;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --zcs-page-bg-color: #14161B;
+    --zcs-white-color: #1C1F26;
+    --zcs-border-color: #2C3039;
+    --zcs-color-primary: #EDEFF2;
+    --zcs-color-tertiary: #9AA0AC;
+    --zcs_light_grey_color: #262A33;
+    --zcs_primary_border_color: #343842;
+    --zcs_component_hover_color: #20283D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --zcs-page-bg-color: #14161B;
+  --zcs-white-color: #1C1F26;
+  --zcs-border-color: #2C3039;
+  --zcs-color-primary: #EDEFF2;
+  --zcs-color-tertiary: #9AA0AC;
+  --zcs_light_grey_color: #262A33;
+  --zcs_primary_border_color: #343842;
+  --zcs_component_hover_color: #20283D;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--zcs-page-bg-color);
+  color: var(--zcs-color-primary);
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 14px;
+}
+
+.draft-strip {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: var(--zcs-draft-color);
+  border-bottom: 1px dashed var(--zcs-draft-color);
+  padding: 6px 16px;
+  background: color-mix(in srgb, var(--zcs-draft-color) 8%, transparent);
+}
+
+.zcs-page-container { max-width: 900px; margin: 0 auto; padding: 20px 16px 40px; }
+
+.zcs-card {
+  background: var(--zcs-white-color);
+  border: 1px solid var(--zcs-border-color);
+  border-radius: 8px;
+}
+.zcs-card-header { padding: 18px 24px; border-bottom: 1px solid var(--zcs-border-color); }
+.zcs-card-header h5 { margin: 0; font-size: 16px; font-weight: 500; color: var(--zcs-color-primary); }
+.zcs-page-content { padding: 28px 24px; max-width: 380px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 22px; }
+.field label { font-size: 13px; color: var(--zcs-color-primary); }
+.field label .req { color: var(--zcs-color-danger); margin-left: 2px; }
+.field input, .field select {
+  font: inherit; color: var(--zcs-color-primary); background: var(--zcs-white-color);
+  border: 1px solid var(--zcs_primary_border_color); border-radius: 6px;
+  padding: 9px 12px; min-height: 38px; width: 100%;
+}
+.field input:focus {
+  outline: none; border-color: var(--zcs_brand_color); box-shadow: 0 0 0 3px color-mix(in srgb, var(--zcs_brand_color) 15%, transparent);
+}
+.field input::placeholder { color: #B6BAC2; }
+
+.lookup-field {
+  display: flex; align-items: center; justify-content: space-between;
+  border: 1px solid var(--zcs_primary_border_color); border-radius: 6px;
+  padding: 9px 12px; min-height: 38px; color: var(--zcs-color-tertiary); background: var(--zcs-white-color);
+}
+.lookup-field .chevron { color: var(--zcs-color-tertiary); font-size: 12px; margin-left: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--zcs-color-primary);
+}
+.chip .clear-x { color: var(--zcs-color-tertiary); font-size: 13px; cursor: default; }
+
+.zcs-form-footer { padding: 4px 24px 24px; max-width: 380px; }
+.zcs-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 5rem; min-height: 36px; padding: 8px 20px;
+  border-radius: 6px; font-size: 14px; font-weight: 400; text-decoration: none;
+  border: 1px solid transparent; cursor: pointer;
+}
+.zcs-primary-button { background: var(--zcs_brand_color); color: var(--zcs_brand_foreground_color); }
+.zcs-primary-button:hover { background: var(--zcs_brand_dark_color); }
+</style>
+
+<div class="draft-strip">
+  <span>WIREFRAME — placeholder data only — Draft v2 (matched to live screenshot)</span>
+  <span>2026-12-04</span>
+</div>
+
+<div class="zcs-page-container">
+  <div class="zcs-card">
+    <div class="zcs-card-header">
+      <h5>Test Orders</h5>
+    </div>
+    <div class="zcs-page-content">
+
+      <div class="field">
+        <label>Order No<span class="req">*</span></label>
+        <input type="text" value="" placeholder="">
+      </div>
+
+      <div class="field">
+        <label>Customer<span class="req">*</span></label>
+        <div class="lookup-field"><span>-Select-</span><span class="chevron">&#9662;</span></div>
+      </div>
+
+      <div class="field">
+        <label>Order Date<span class="req">*</span></label>
+        <input type="text" value="" placeholder="dd-MMM-yyyy">
+      </div>
+
+      <div class="field">
+        <label>Total<span class="req">*</span></label>
+        <input type="text" value="" placeholder="#######.##">
+      </div>
+
+      <div class="field">
+        <label>Status<span class="req">*</span></label>
+        <div class="lookup-field">
+          <span class="chip">Draft<span class="clear-x">&#10005;</span></span>
+          <span class="chevron">&#9662;</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="zcs-form-footer">
+      <a class="zcs-button zcs-primary-button" href="#">Submit</a>
+    </div>
+  </div>
+</div>

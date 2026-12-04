@@ -1,0 +1,198 @@
+<title>New Contact Screen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: single-column Creator form page — back header, card, scrollable field body, sticky footer buttons.
+   Built from real Zoho Creator ZCS components: zcs-page-header (nav/Heading-with-Back),
+   zcs-card + zcs-form-page (Layout/Form), zcs-primary-button + zcs-secondary-button (Button). */
+:root {
+  --zcs-page-bg-color: #F6F7F9;
+  --zcs-white-color: #FFFFFF;
+  --zcs-border-color: #E3E5E8;
+  --zcs-color-primary: #1B1F27;
+  --zcs-color-tertiary: #6B7280;
+  --zcs-color-danger: #D1453B;
+  --zcs_brand_color: #2A5BD7;
+  --zcs_brand_dark_color: #1E46AB;
+  --zcs_brand_foreground_color: #FFFFFF;
+  --zcs_primary_border_color: #D7DAE0;
+  --zcs_light_grey_color: #F1F2F5;
+  --zcs_primary_text_color: #1B1F27;
+  --zcs_component_hover_color: #EEF2FD;
+  --zcs-draft-color: #B8860B;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --zcs-page-bg-color: #14161B;
+    --zcs-white-color: #1C1F26;
+    --zcs-border-color: #2C3039;
+    --zcs-color-primary: #EDEFF2;
+    --zcs-color-tertiary: #9AA0AC;
+    --zcs_light_grey_color: #262A33;
+    --zcs_primary_border_color: #343842;
+    --zcs_component_hover_color: #20283D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --zcs-page-bg-color: #14161B;
+  --zcs-white-color: #1C1F26;
+  --zcs-border-color: #2C3039;
+  --zcs-color-primary: #EDEFF2;
+  --zcs-color-tertiary: #9AA0AC;
+  --zcs_light_grey_color: #262A33;
+  --zcs_primary_border_color: #343842;
+  --zcs_component_hover_color: #20283D;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--zcs-page-bg-color);
+  color: var(--zcs-color-primary);
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.zcs-page-container { max-width: 640px; margin: 0 auto; padding-block: 24px 40px; }
+
+/* Draft watermark strip — required by the firm's wireframe-sharing rule */
+.draft-strip {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: var(--zcs-draft-color);
+  border: 1px dashed var(--zcs-draft-color);
+  border-radius: 8px; padding: 6px 12px; margin-bottom: 14px;
+  background: color-mix(in srgb, var(--zcs-draft-color) 8%, transparent);
+}
+
+/* zcs-page-header (Heading with Back) */
+.zcs-page-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 18px 24px; background: var(--zcs-white-color);
+  border: 1px solid var(--zcs-border-color); border-bottom: none;
+  border-radius: 12px 12px 0 0;
+}
+.zcs-back-icon { font-size: 18px; color: var(--zcs-color-tertiary); line-height: 1; }
+.zcs-page-header h5 { margin: 0; font-size: 16px; font-weight: 600; color: var(--zcs-color-primary); }
+
+/* zcs-card / zcs-form-page */
+.zcs-card {
+  background: var(--zcs-white-color);
+  border: 1px solid var(--zcs-border-color);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+}
+.zcs-page-content { padding: 24px; }
+
+.form-section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--zcs-color-tertiary); margin: 0 0 14px;
+}
+.form-section + .form-section { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--zcs-border-color); }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.field-row.single { grid-template-columns: 1fr; }
+@media (max-width: 480px) { .field-row { grid-template-columns: 1fr; } }
+
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-size: 13px; font-weight: 500; color: var(--zcs-color-primary); }
+.field label .req { color: var(--zcs-color-danger); margin-left: 2px; }
+.field input, .field select {
+  font: inherit; color: var(--zcs-color-primary); background: var(--zcs-white-color);
+  border: 1px solid var(--zcs_primary_border_color); border-radius: 6px;
+  padding: 9px 12px; min-height: 36px; width: 100%;
+}
+.field input:focus, .field select:focus {
+  outline: 2px solid var(--zcs_brand_color); outline-offset: 1px; border-color: var(--zcs_brand_color);
+}
+.field .hint { font-size: 11px; color: var(--zcs-color-tertiary); }
+.field.error input { border-color: var(--zcs-color-danger); }
+.field.error .hint { color: var(--zcs-color-danger); }
+
+/* zcs-button (Primary / Secondary) */
+.zcs-form-footer {
+  display: flex; align-items: center; gap: 10px;
+  padding: 16px 24px; border-top: 1px solid var(--zcs-border-color);
+}
+.zcs-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 5rem; min-height: 36px; padding: 8px 16px;
+  border-radius: 6px; font-size: 14px; font-weight: 400; text-decoration: none;
+  border: 1px solid transparent; cursor: pointer;
+}
+.zcs-primary-button { background: var(--zcs_brand_color); color: var(--zcs_brand_foreground_color); }
+.zcs-primary-button:hover { background: var(--zcs_brand_dark_color); }
+.zcs-secondary-button {
+  background: var(--zcs_light_grey_color); color: var(--zcs_primary_text_color);
+  border-color: var(--zcs_primary_border_color);
+}
+.zcs-secondary-button:hover { background: var(--zcs_component_hover_color); }
+</style>
+
+<div class="zcs-page-container">
+  <div class="draft-strip">
+    <span>WIREFRAME — placeholder data only — Draft v1</span>
+    <span>2026-12-04</span>
+  </div>
+
+  <div class="zcs-page-header">
+    <span class="zcs-back-icon">&#8249;</span>
+    <h5>New Contact</h5>
+  </div>
+
+  <div class="zcs-card">
+    <div class="zcs-page-content">
+
+      <div class="form-section">
+        <p class="form-section-label">Contact Details</p>
+        <div class="field-row">
+          <div class="field">
+            <label>First Name<span class="req">*</span></label>
+            <input type="text" value="Priya" readonly>
+          </div>
+          <div class="field">
+            <label>Last Name<span class="req">*</span></label>
+            <input type="text" value="Shah" readonly>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field error">
+            <label>Email<span class="req">*</span></label>
+            <input type="text" value="priya.shah@example">
+            <span class="hint">Enter a valid email address</span>
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input type="text" value="+91 98XXXXXX21" readonly>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <p class="form-section-label">Account</p>
+        <div class="field-row single">
+          <div class="field">
+            <label>Account Name<span class="req">*</span></label>
+            <select><option>Lab Account One</option></select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Status</label>
+            <select><option>Active</option></select>
+          </div>
+          <div class="field">
+            <label>Owner</label>
+            <input type="text" value="Lab Owner" readonly>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="zcs-form-footer">
+      <a class="zcs-button zcs-primary-button" href="#">Save</a>
+      <a class="zcs-button zcs-secondary-button" href="#">Cancel</a>
+    </div>
+  </div>
+</div>
